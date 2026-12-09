@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, Clock, Eraser, LogOut, Send } from 'lucide-react'
+import { CheckCircle2, ChevronLeft, ChevronRight, Clock, Eraser, HelpCircle, LogOut, Send, XCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/practice/confirm-dialog'
 import { QuestionNavigator } from '@/components/practice/question-navigator'
@@ -24,7 +24,8 @@ interface QuizScreenProps {
 const UNIT_LABEL: Record<string, string> = { 'unit-1': 'Unit 1', 'unit-2': 'Unit 2', 'unit-3': 'Unit 3' }
 
 export function QuizScreen({ config, onSubmit, onExit }: QuizScreenProps) {
-  const { questions, timed } = config
+  const { questions, timed, mode } = config
+  const practice = mode === 'practice'
   const total = questions.length
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<Answers>({})
@@ -42,6 +43,10 @@ export function QuizScreen({ config, onSubmit, onExit }: QuizScreenProps) {
   const current = questions[index]
   const selected = answers[current.id]
   const isLast = index === total - 1
+  const locked = practice && selected !== undefined
+  const keyAvailable = current.answer !== null
+  const scoredAnswered = questions.reduce((n, q) => (answers[q.id] && q.answer !== null ? n + 1 : n), 0)
+  const correctCount = questions.reduce((n, q) => (answers[q.id] && q.answer !== null && answers[q.id] === q.answer ? n + 1 : n), 0)
 
   function submit(timedOut = false) {
     if (submittedRef.current) return
@@ -51,10 +56,13 @@ export function QuizScreen({ config, onSubmit, onExit }: QuizScreenProps) {
   }
 
   function select(option: OptionKey) {
+    // Practice mode: the first choice is final. Exam mode: answers can be changed freely.
+    if (practice && answers[current.id] !== undefined) return
     setAnswers((prev) => ({ ...prev, [current.id]: option }))
   }
 
   function clear() {
+    if (practice) return
     setAnswers((prev) => ({ ...prev, [current.id]: undefined }))
   }
 
@@ -116,7 +124,7 @@ export function QuizScreen({ config, onSubmit, onExit }: QuizScreenProps) {
           <div className="flex min-w-0 flex-col">
             <span className="truncate text-sm font-semibold">{config.title}</span>
             <span className="font-mono text-xs text-muted-foreground">
-              Question {index + 1} of {total}
+              {practice ? 'Practice' : 'Exam'} · Question {index + 1} of {total}
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -153,6 +161,11 @@ export function QuizScreen({ config, onSubmit, onExit }: QuizScreenProps) {
           <div className="flex justify-between font-mono text-xs text-muted-foreground">
             <span>
               {answeredCount}/{total} answered
+              {practice && (
+                <span aria-live="polite" className="ml-3 font-semibold text-foreground">
+                  Score: {correctCount}/{scoredAnswered}
+                </span>
+              )}
             </span>
             <span>{progressPercent}%</span>
           </div>
@@ -179,32 +192,82 @@ export function QuizScreen({ config, onSubmit, onExit }: QuizScreenProps) {
           <div role="radiogroup" aria-label="Answer options" className="flex flex-col gap-3">
             {OPTION_KEYS.map((key) => {
               const isSelected = selected === key
+              const reveal = locked && keyAvailable
+              const isCorrectOption = reveal && key === current.answer
+              const isWrongPick = reveal && isSelected && key !== current.answer
               return (
                 <button
                   key={key}
                   type="button"
                   role="radio"
                   aria-checked={isSelected}
+                  aria-disabled={locked}
                   onClick={() => select(key)}
                   className={cn(
                     'flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-colors outline-none sm:p-4',
                     'focus-visible:ring-3 focus-visible:ring-ring/50',
-                    isSelected ? 'border-primary bg-accent' : 'hover:border-primary/40 hover:bg-muted',
+                    locked && 'cursor-default',
+                    isCorrectOption
+                      ? 'border-success bg-success/15'
+                      : isWrongPick
+                        ? 'border-destructive bg-destructive/15'
+                        : isSelected
+                          ? 'border-primary bg-accent'
+                          : locked
+                            ? 'opacity-60'
+                            : 'hover:border-primary/40 hover:bg-muted',
                   )}
                 >
                   <span
                     className={cn(
                       'flex size-7 shrink-0 items-center justify-center rounded-md border font-mono text-sm font-semibold',
-                      isSelected ? 'border-primary bg-primary text-primary-foreground' : 'bg-card text-muted-foreground',
+                      isCorrectOption
+                        ? 'border-success bg-success text-success-foreground'
+                        : isWrongPick
+                          ? 'border-destructive bg-destructive text-destructive-foreground'
+                          : isSelected
+                            ? 'border-primary bg-primary text-primary-foreground'
+                            : 'bg-card text-muted-foreground',
                     )}
                   >
                     {key}
                   </span>
                   <span className="whitespace-pre-line pt-0.5 leading-relaxed">{current.options[key]}</span>
+                  {isCorrectOption && <CheckCircle2 className="ml-auto mt-0.5 size-5 shrink-0 text-success" aria-label="Correct answer" />}
+                  {isWrongPick && <XCircle className="ml-auto mt-0.5 size-5 shrink-0 text-destructive" aria-label="Your wrong answer" />}
                 </button>
               )
             })}
           </div>
+
+          {locked && (
+            <div
+              role="status"
+              className={cn(
+                'flex items-start gap-2 rounded-xl border p-3.5 text-sm font-medium leading-relaxed',
+                !keyAvailable
+                  ? 'border-dashed bg-muted text-muted-foreground'
+                  : selected === current.answer
+                    ? 'border-success/40 bg-success/10 text-success'
+                    : 'border-destructive/40 bg-destructive/10 text-destructive',
+              )}
+            >
+              {!keyAvailable ? (
+                <HelpCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              ) : selected === current.answer ? (
+                <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              ) : (
+                <XCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              )}
+              <span>
+                {!keyAvailable
+                  ? 'Answer key unavailable — this question is not scored.'
+                  : selected === current.answer
+                    ? 'Correct'
+                    : `Incorrect — the correct answer is ${current.answer}.`}
+              </span>
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-5">
             <Button variant="outline" size="lg" className="h-10 px-4" disabled={index === 0} onClick={() => goTo(index - 1)}>
@@ -212,20 +275,25 @@ export function QuizScreen({ config, onSubmit, onExit }: QuizScreenProps) {
               Previous
             </Button>
             <div className="flex items-center gap-2">
-              {selected && (
+              {selected && !practice && (
                 <Button variant="ghost" size="lg" className="h-10 px-3" onClick={clear}>
                   <Eraser aria-hidden="true" />
                   <span className="hidden sm:inline">Clear</span>
                 </Button>
               )}
               {isLast ? (
-                <Button size="lg" className="h-10 px-5" onClick={() => setDialog('submit')}>
+                <Button
+                  size="lg"
+                  className="h-10 px-5"
+                  disabled={practice && !locked}
+                  onClick={() => (practice ? submit() : setDialog('submit'))}
+                >
                   <Send aria-hidden="true" />
-                  Submit
+                  {practice ? 'Finish & see results' : 'Submit'}
                 </Button>
               ) : (
-                <Button size="lg" className="h-10 px-4" onClick={() => goTo(index + 1)}>
-                  Next
+                <Button size="lg" className="h-10 px-4" disabled={practice && !locked} onClick={() => goTo(index + 1)}>
+                  {practice ? 'Next question' : 'Next'}
                   <ChevronRight aria-hidden="true" />
                 </Button>
               )}
@@ -242,10 +310,10 @@ export function QuizScreen({ config, onSubmit, onExit }: QuizScreenProps) {
           />
           <Button variant="secondary" size="lg" className="h-10 w-full" onClick={() => setDialog('submit')}>
             <Send aria-hidden="true" />
-            Submit quiz
+            {practice ? 'Finish quiz' : 'Submit quiz'}
           </Button>
           <p className="hidden text-xs leading-relaxed text-muted-foreground lg:block">
-            Shortcuts: <kbd className="font-mono">A–D</kbd> or <kbd className="font-mono">1–4</kbd> to answer,{' '}
+            Shortcuts: <kbd className="font-mono">A–D</kbd> or <kbd className="font-mono">1–4</kbd> to answer{practice ? ' (final once chosen)' : ''},{' '}
             <kbd className="font-mono">←</kbd> <kbd className="font-mono">→</kbd> to move.
           </p>
         </aside>

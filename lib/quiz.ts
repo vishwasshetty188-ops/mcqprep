@@ -46,8 +46,11 @@ export interface QuestionBank {
 
 export type Answers = Record<string, OptionKey | undefined>
 
+export type QuizMode = 'practice' | 'exam'
+
 export interface QuizConfig {
   key: number
+  mode: QuizMode
   title: string
   questions: Question[]
   timed: boolean

@@ -28,7 +28,7 @@ const STATUS_STYLE: Record<ItemStatus, { label: string; className: string }> = {
   correct: { label: 'Correct', className: 'bg-success/10 text-success' },
   incorrect: { label: 'Incorrect', className: 'bg-destructive/10 text-destructive' },
   unanswered: { label: 'Unanswered', className: 'bg-muted text-muted-foreground' },
-  unscored: { label: 'Answer not verified', className: 'border border-dashed text-muted-foreground' },
+  unscored: { label: 'Answer key unavailable', className: 'border border-dashed text-muted-foreground' },
 }
 
 export function ReviewScreen({ result, onBack, onRetry }: ReviewScreenProps) {

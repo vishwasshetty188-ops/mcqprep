@@ -14,6 +14,7 @@ import {
   type Question,
   type QuestionBank,
   type QuizConfig,
+  type QuizMode,
   type QuizResult,
 } from '@/lib/quiz'
 
@@ -34,8 +35,8 @@ export function PracticeApp({ bank, canEditAnswers }: { bank: QuestionBank; canE
     window.scrollTo({ top: 0 })
   }
 
-  function startQuiz(title: string, questions: Question[], timed: boolean) {
-    go({ screen: 'quiz', config: { key: ++quizKey, title, questions, timed } })
+  function startQuiz(title: string, questions: Question[], timed: boolean, mode: QuizMode) {
+    go({ screen: 'quiz', config: { key: ++quizKey, mode, title, questions, timed } })
   }
 
   function finishQuiz(config: QuizConfig, answers: Answers, elapsedSec: number, timedOut: boolean) {
@@ -51,6 +52,7 @@ export function PracticeApp({ bank, canEditAnswers }: { bank: QuestionBank; canE
       includeUnanswered ? 'Retry · Incorrect & skipped' : 'Retry · Incorrect answers',
       shuffle(pool),
       result.config.timed,
+      result.config.mode,
     )
   }
 
@@ -84,7 +86,7 @@ export function PracticeApp({ bank, canEditAnswers }: { bank: QuestionBank; canE
             onReview={() => go({ screen: 'review', result: view.result })}
             onRetry={(includeUnanswered) => retry(view.result, includeUnanswered)}
             onRetake={() =>
-              startQuiz(view.result.config.title, shuffle(view.result.config.questions), view.result.config.timed)
+              startQuiz(view.result.config.title, shuffle(view.result.config.questions), view.result.config.timed, view.result.config.mode)
             }
             onHome={() => go({ screen: 'dashboard' })}
           />

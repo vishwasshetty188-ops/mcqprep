@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Clock, Layers, Play, Shuffle, Timer } from 'lucide-react'
+import { BookOpenCheck, ClipboardCheck, Clock, Layers, Play, Shuffle, Timer } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { BankStatus } from '@/components/practice/bank-status'
 import { cn } from '@/lib/utils'
@@ -13,12 +13,13 @@ import {
   type Question,
   type QuestionBank,
   type QuestionCount,
+  type QuizMode,
   type Scope,
 } from '@/lib/quiz'
 
 interface DashboardProps {
   bank: QuestionBank
-  onStart: (title: string, questions: Question[], timed: boolean) => void
+  onStart: (title: string, questions: Question[], timed: boolean, mode: QuizMode) => void
   onOpenAnswerKey: () => void
 }
 
@@ -26,6 +27,7 @@ export function Dashboard({ bank, onStart, onOpenAnswerKey }: DashboardProps) {
   const [scope, setScope] = useState<Scope>('all')
   const [count, setCount] = useState<QuestionCount>(20)
   const [timed, setTimed] = useState(true)
+  const [mode, setMode] = useState<QuizMode>('practice')
 
   const pool = scope === 'all' ? bank.questions : bank.questions.filter((q) => q.unitId === scope)
   const quizLength = count === 'all' ? pool.length : Math.min(count, pool.length)
@@ -45,7 +47,12 @@ export function Dashboard({ bank, onStart, onOpenAnswerKey }: DashboardProps) {
 
   function handleStart() {
     if (quizLength === 0) return
-    onStart(`${scopeLabel} · ${quizLength} questions`, pickRandom(pool, count), timed)
+    onStart(
+      `${scopeLabel} · ${quizLength} questions · ${mode === 'practice' ? 'Practice' : 'Exam'}`,
+      pickRandom(pool, count),
+      timed,
+      mode,
+    )
   }
 
   return (
@@ -66,6 +73,47 @@ export function Dashboard({ bank, onStart, onOpenAnswerKey }: DashboardProps) {
           <h2 id="setup-heading" className="sr-only">
             Quiz setup
           </h2>
+
+          <fieldset className="flex flex-col">
+            <legend className="mb-3 flex items-center gap-2 text-sm font-semibold">
+              <BookOpenCheck className="size-4 text-primary" aria-hidden="true" />
+              Choose a mode
+            </legend>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {(
+                [
+                  { id: 'practice', name: 'Practice mode', caption: 'Instant green/red feedback after every answer.', Icon: BookOpenCheck },
+                  { id: 'exam', name: 'Exam mode', caption: 'No feedback while answering. Results after you submit.', Icon: ClipboardCheck },
+                ] as const
+              ).map(({ id, name, caption, Icon }) => {
+                const selected = mode === id
+                return (
+                  <label
+                    key={id}
+                    className={cn(
+                      'flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors',
+                      'has-focus-visible:ring-3 has-focus-visible:ring-ring/50',
+                      selected ? 'border-primary bg-accent' : 'bg-card hover:bg-muted',
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      name="mode"
+                      value={id}
+                      checked={selected}
+                      onChange={() => setMode(id)}
+                      className="sr-only"
+                    />
+                    <Icon className={cn('mt-0.5 size-5 shrink-0', selected ? 'text-primary' : 'text-muted-foreground')} aria-hidden="true" />
+                    <span className="flex flex-col gap-0.5">
+                      <span className="font-semibold">{name}</span>
+                      <span className="text-xs leading-relaxed text-muted-foreground">{caption}</span>
+                    </span>
+                  </label>
+                )
+              })}
+            </div>
+          </fieldset>
 
           <fieldset className="flex flex-col gap-3">
             <legend className="mb-3 flex items-center gap-2 text-sm font-semibold">
@@ -209,13 +257,13 @@ export function Dashboard({ bank, onStart, onOpenAnswerKey }: DashboardProps) {
             </dl>
             <Button size="lg" className="h-11 px-6 text-sm" disabled={quizLength === 0} onClick={handleStart}>
               <Play className="size-4" aria-hidden="true" />
-              Start practice
+              {mode === 'practice' ? 'Start practice' : 'Start exam'}
             </Button>
           </div>
           {pool.length > 0 && verifiedInPool < pool.length && (
             <p className="-mt-2 text-pretty text-sm leading-relaxed text-muted-foreground" role="status">
-              {verifiedInPool} of {pool.length} questions in {scopeLabel} have a verified answer. The rest still appear
-              for practice but are not scored.{' '}
+              {verifiedInPool} of {pool.length} questions in {scopeLabel} have an answer key. The rest show “Answer key unavailable”
+              and are not scored.{' '}
               <button
                 type="button"
                 onClick={onOpenAnswerKey}

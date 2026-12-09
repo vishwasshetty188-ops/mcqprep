@@ -10,7 +10,7 @@
       "C": "Industrial expansion",
       "D": "Urban development"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-002",
@@ -23,7 +23,7 @@
       "C": "Separate from human life",
       "D": "Economically insignificant"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-003",
@@ -36,7 +36,7 @@
       "C": "Urban planning",
       "D": "Capitalism"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-004",
@@ -49,7 +49,7 @@
       "C": "Depends on air-conditioning",
       "D": "Avoids natural light"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-005",
@@ -62,7 +62,7 @@
       "C": "Structural engineering",
       "D": "Urban commercialization"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-006",
@@ -75,7 +75,7 @@
       "C": "Religious ceremonies only",
       "D": "Military use"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-007",
@@ -88,7 +88,7 @@
       "C": "Flood control dams",
       "D": "Temple construction"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-008",
@@ -101,7 +101,7 @@
       "C": "Promoting urban flooding",
       "D": "Reducing agricultural activity"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-009",
@@ -114,7 +114,7 @@
       "C": "Monoculture farming",
       "D": "Mechanized farming"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-010",
@@ -127,7 +127,7 @@
       "C": "Reduce crop yield",
       "D": "Increase pests"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-011",
@@ -140,7 +140,7 @@
       "C": "C) Chemical industries",
       "D": "D) Imported materials"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-012",
@@ -153,7 +153,7 @@
       "C": "C) Expand agriculture",
       "D": "D) Support industries"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-013",
@@ -166,7 +166,7 @@
       "C": "C) Reducing productivity",
       "D": "D) Eliminating irrigation"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-014",
@@ -179,7 +179,7 @@
       "C": "C) Industrial dependence",
       "D": "D) Urban expansion"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-015",
@@ -192,7 +192,7 @@
       "C": "C) Imported construction methods",
       "D": "D) Artificial insulation only"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-016",
@@ -205,7 +205,7 @@
       "C": "Rapid industrial growth",
       "D": "Commercial exploitation"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-017",
@@ -218,7 +218,7 @@
       "C": "It reduced environmental awareness",
       "D": "It promoted inequality"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-018",
@@ -231,7 +231,7 @@
       "C": "Lack of technology",
       "D": "Excess water availability"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-019",
@@ -244,7 +244,7 @@
       "C": "Immediate economic gain",
       "D": "Rapid modernization"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-020",
@@ -257,7 +257,7 @@
       "C": "Over-industrialization",
       "D": "Resource monopolization"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-021",
@@ -270,7 +270,7 @@
       "C": "Imported medical systems",
       "D": "Chemical-based treatments"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-022",
@@ -283,7 +283,7 @@
       "C": "Dependence on imports",
       "D": "Industrial monoculture"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-023",
@@ -296,7 +296,7 @@
       "C": "Encouraged mass industrialization",
       "D": "Replaced agriculture"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-024",
@@ -309,7 +309,7 @@
       "C": "Machine-only production",
       "D": "Imported raw materials"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-025",
@@ -322,7 +322,7 @@
       "C": "Luxury consumption",
       "D": "Industrial dominance"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-026",
@@ -335,7 +335,7 @@
       "C": "Petroleum products",
       "D": "Artificial fragrances"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-027",
@@ -348,7 +348,7 @@
       "C": "Heavy engineering",
       "D": "Aviation"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-028",
@@ -361,7 +361,7 @@
       "C": "Short-term profit",
       "D": "Industrial pollution"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-029",
@@ -374,7 +374,7 @@
       "C": "Foreign investment",
       "D": "Automated machinery"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-030",
@@ -387,7 +387,7 @@
       "C": "Rapid urbanization",
       "D": "Resource exploitation"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-031",
@@ -400,7 +400,7 @@
       "C": "Modern India",
       "D": "Colonial India"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-032",
@@ -413,7 +413,7 @@
       "C": "Art of healing",
       "D": "Path of spirituality"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-033",
@@ -426,7 +426,7 @@
       "C": "Pitta",
       "D": "Kapha"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-034",
@@ -439,7 +439,7 @@
       "C": "Structure and stability",
       "D": "Immunity"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-035",
@@ -452,7 +452,7 @@
       "C": "Growth and lubrication",
       "D": "Stability and strength"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-036",
@@ -465,7 +465,7 @@
       "C": "Movement and respiration",
       "D": "Digestion only"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-037",
@@ -478,7 +478,7 @@
       "C": "Competitive performance",
       "D": "Muscle building"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-038",
@@ -491,7 +491,7 @@
       "C": "Five dietary rules",
       "D": "Five herbal medicines"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-039",
@@ -504,7 +504,7 @@
       "C": "Abhyanga",
       "D": "Pranayama"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-040",
@@ -517,7 +517,7 @@
       "C": "Focuses only on medicines",
       "D": "Depends on surgery"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-041",
@@ -530,7 +530,7 @@
       "C": "Imported scientific methods",
       "D": "Digitally generated data"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-042",
@@ -543,7 +543,7 @@
       "C": "Supporting industrial pollution",
       "D": "Ignoring ecological balance"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-043",
@@ -556,7 +556,7 @@
       "C": "Chemical-intensive processes",
       "D": "Large-scale industrial systems"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-044",
@@ -569,7 +569,7 @@
       "C": "Space technology",
       "D": "Heavy industrial manufacturing"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-045",
@@ -582,7 +582,7 @@
       "C": "Depend on external energy sources",
       "D": "Are highly expensive"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-046",
@@ -595,7 +595,7 @@
       "C": "Increase resource extraction",
       "D": "Promote urbanization"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-047",
@@ -608,7 +608,7 @@
       "C": "It reduces cooperation",
       "D": "It encourages competition"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-048",
@@ -621,7 +621,7 @@
       "C": "Increasing chemical use",
       "D": "Reducing crop diversity"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-049",
@@ -634,7 +634,7 @@
       "C": "Focus on rapid industrial growth",
       "D": "Ignore ecological limits"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-050",
@@ -647,7 +647,7 @@
       "C": "Increase industrial output",
       "D": "Promote urban expansion"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-051",
@@ -660,7 +660,7 @@
       "C": "Promote industrial exploitation",
       "D": "Encourage foreign technologies"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-052",
@@ -673,7 +673,7 @@
       "C": "Replace classical Indian texts",
       "D": "Support industrial monopolies"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-053",
@@ -686,7 +686,7 @@
       "C": "Computer science databases",
       "D": "Space research data"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-054",
@@ -699,7 +699,7 @@
       "C": "Foreign medical systems",
       "D": "Industrial pharmaceuticals"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-055",
@@ -712,7 +712,7 @@
       "C": "Ayurveda, Yoga, Science, and Health",
       "D": "Agriculture, Unani, Siddha, and Health"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-056",
@@ -725,7 +725,7 @@
       "C": "Imported technologies",
       "D": "Large multinational companies"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-057",
@@ -738,7 +738,7 @@
       "C": "Promoting industrial dominance",
       "D": "Discouraging indigenous knowledge"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-058",
@@ -751,7 +751,7 @@
       "C": "Encourage duplication of goods",
       "D": "Remove regional identity"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-059",
@@ -764,7 +764,7 @@
       "C": "Discouraging local production",
       "D": "Promoting foreign brands"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-060",
@@ -777,7 +777,7 @@
       "C": "Complete industrialization",
       "D": "Loss of indigenous knowledge"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-061",
@@ -790,7 +790,7 @@
       "C": "Chemistry",
       "D": "Political science"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-062",
@@ -803,7 +803,7 @@
       "C": "Archimedes",
       "D": "Pythagoras"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-063",
@@ -816,7 +816,7 @@
       "C": "Ancient Rome",
       "D": "Medieval Europe"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-064",
@@ -829,7 +829,7 @@
       "C": "Medicine",
       "D": "Architecture"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-065",
@@ -842,7 +842,7 @@
       "C": "Chinese mathematics",
       "D": "Egyptian mathematics"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-066",
@@ -855,7 +855,7 @@
       "C": "Metallurgy",
       "D": "Medical science"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-067",
@@ -868,7 +868,7 @@
       "C": "Nuclear physics",
       "D": "Genetics"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-068",
@@ -881,7 +881,7 @@
       "C": "Statistical software",
       "D": "Computer algorithms"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-069",
@@ -894,7 +894,7 @@
       "C": "Industrial revolution",
       "D": "Colonial administration"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-070",
@@ -907,7 +907,7 @@
       "C": "Encourage commercial trade only",
       "D": "Support warfare"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-071",
@@ -920,7 +920,7 @@
       "C": "Modern construction",
       "D": "Use of cement"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-072",
@@ -933,7 +933,7 @@
       "C": "Architecture only",
       "D": "Sculpture"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-073",
@@ -946,7 +946,7 @@
       "C": "Industrial mass production",
       "D": "Synthetic composition"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-074",
@@ -959,7 +959,7 @@
       "C": "Jewellery",
       "D": "Coins"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-075",
@@ -972,7 +972,7 @@
       "C": "Was accidental",
       "D": "Was chemically unknown"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-076",
@@ -985,7 +985,7 @@
       "C": "Modern America",
       "D": "Ancient China"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-077",
@@ -998,7 +998,7 @@
       "C": "Nuclear energy",
       "D": "Robotics"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-078",
@@ -1011,7 +1011,7 @@
       "C": "Industrial manuals",
       "D": "Online platforms"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-079",
@@ -1024,7 +1024,7 @@
       "C": "Random success",
       "D": "Foreign influence only"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-080",
@@ -1037,7 +1037,7 @@
       "C": "Artistic expression",
       "D": "Luxury trade"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-081",
@@ -1050,7 +1050,7 @@
       "C": "Mechanically isolated",
       "D": "Completely materialistic"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-082",
@@ -1063,7 +1063,7 @@
       "C": "Five senses",
       "D": "Five scriptures"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-083",
@@ -1076,7 +1076,7 @@
       "C": "Light",
       "D": "Energy"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-084",
@@ -1089,7 +1089,7 @@
       "C": "Warfare",
       "D": "Commerce"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-085",
@@ -1102,7 +1102,7 @@
       "C": "An illusion",
       "D": "A modern concept"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-086",
@@ -1115,7 +1115,7 @@
       "C": "Human anatomy",
       "D": "Ocean currents"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-087",
@@ -1128,7 +1128,7 @@
       "C": "Solar panels",
       "D": "Magnetism"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-088",
@@ -1141,7 +1141,7 @@
       "C": "Industrial technology",
       "D": "Fictional concepts"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-089",
@@ -1154,7 +1154,7 @@
       "C": "Random events",
       "D": "Industrial growth"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-090",
@@ -1167,7 +1167,7 @@
       "C": "Digital systems",
       "D": "Atomic devices"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-091",
@@ -1180,7 +1180,7 @@
       "C": "Earth’s interior",
       "D": "Weather patterns"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-092",
@@ -1193,7 +1193,7 @@
       "C": "Support agriculture alone",
       "D": "Encourage rituals only"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-093",
@@ -1206,7 +1206,7 @@
       "C": "A modern discovery only",
       "D": "A myth"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-094",
@@ -1219,7 +1219,7 @@
       "C": "Civil construction",
       "D": "Mechanical tools"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-095",
@@ -1232,7 +1232,7 @@
       "C": "Agricultural tools",
       "D": "Musical instruments"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-096",
@@ -1245,7 +1245,7 @@
       "C": "Modern aviation only",
       "D": "Space travel"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-097",
@@ -1258,7 +1258,7 @@
       "C": "Trade and commerce",
       "D": "Metallurgy only"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-098",
@@ -1271,7 +1271,7 @@
       "C": "Electricity grids",
       "D": "Nuclear energy"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-099",
@@ -1284,7 +1284,7 @@
       "C": "Dependence on magic",
       "D": "Pure mythology only"
     },
-    "answer": null
+    "answer": "A"
   },
   {
     "id": "U2-100",
@@ -1297,6 +1297,6 @@
       "C": "Military dominance",
       "D": "Industrial production"
     },
-    "answer": null
+    "answer": "A"
   }
 ]

@@ -61,13 +61,13 @@ export function ResultsScreen({ result, onReview, onRetry, onRetake, onHome }: R
         </div>
         <div className="flex flex-col gap-4">
           <h1 className="text-balance text-2xl font-semibold tracking-tight">
-            {scored === 0 ? 'Practice complete — none of these questions have verified answers yet.' : verdict(percent)}
+            {scored === 0 ? 'Quiz complete — none of these questions have an answer key (Answer key unavailable).' : verdict(percent)}
           </h1>
           <p className="text-sm text-muted-foreground">{result.config.title}</p>
           {counts.unscored > 0 && (
             <p className="flex items-start gap-2 rounded-xl bg-muted p-3 text-sm leading-relaxed text-secondary-foreground">
               <HelpCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              {counts.unscored} {counts.unscored === 1 ? 'question has' : 'questions have'} no verified answer yet, so{' '}
+              {counts.unscored} {counts.unscored === 1 ? 'question has' : 'questions have'} no answer key (“Answer key unavailable”), so{' '}
               {counts.unscored === 1 ? 'it was' : 'they were'} left out of your score.
             </p>
           )}
