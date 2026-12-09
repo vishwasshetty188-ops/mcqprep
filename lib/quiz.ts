@@ -1,0 +1,104 @@
+export const OPTION_KEYS = ['A', 'B', 'C', 'D'] as const
+export type OptionKey = (typeof OPTION_KEYS)[number]
+
+export const UNIT_IDS = ['unit-1', 'unit-2', 'unit-3'] as const
+export type UnitId = (typeof UNIT_IDS)[number]
+
+export type Scope = UnitId | 'all'
+export type QuestionCount = 10 | 20 | 30 | 50 | 'all'
+export const QUESTION_COUNTS: QuestionCount[] = [10, 20, 30, 50, 'all']
+
+/** Seconds allowed per question when the quiz is timed. */
+export const SECONDS_PER_QUESTION = 60
+
+export interface Question {
+  id: string
+  unitId: UnitId
+  question: string
+  options: Record<OptionKey, string>
+  answer: OptionKey
+  explanation?: string
+}
+
+export interface UnitSummary {
+  id: UnitId
+  name: string
+  file: string
+  questionCount: number
+  issues: string[]
+}
+
+export interface QuestionBank {
+  units: UnitSummary[]
+  questions: Question[]
+  expectedTotal: number
+}
+
+export type Answers = Record<string, OptionKey | undefined>
+
+export interface QuizConfig {
+  key: number
+  title: string
+  questions: Question[]
+  timed: boolean
+}
+
+export type ItemStatus = 'correct' | 'incorrect' | 'unanswered'
+
+export interface GradedItem {
+  question: Question
+  selected?: OptionKey
+  status: ItemStatus
+}
+
+export interface QuizResult {
+  config: QuizConfig
+  items: GradedItem[]
+  elapsedSec: number
+  timedOut: boolean
+  counts: Record<ItemStatus, number>
+}
+
+export function shuffle<T>(items: readonly T[]): T[] {
+  const copy = [...items]
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+  }
+  return copy
+}
+
+export function pickRandom<T>(items: readonly T[], count: QuestionCount): T[] {
+  const shuffled = shuffle(items)
+  return count === 'all' ? shuffled : shuffled.slice(0, count)
+}
+
+export function gradeQuiz(
+  config: QuizConfig,
+  answers: Answers,
+  elapsedSec: number,
+  timedOut: boolean,
+): QuizResult {
+  const counts: Record<ItemStatus, number> = { correct: 0, incorrect: 0, unanswered: 0 }
+  const items = config.questions.map<GradedItem>((question) => {
+    const selected = answers[question.id]
+    const status: ItemStatus = !selected
+      ? 'unanswered'
+      : selected === question.answer
+        ? 'correct'
+        : 'incorrect'
+    counts[status]++
+    return { question, selected, status }
+  })
+  return { config, items, elapsedSec, timedOut, counts }
+}
+
+export function formatDuration(totalSec: number): string {
+  const sec = Math.max(0, Math.floor(totalSec))
+  const h = Math.floor(sec / 3600)
+  const m = Math.floor((sec % 3600) / 60)
+  const s = sec % 60
+  const mm = String(m).padStart(2, '0')
+  const ss = String(s).padStart(2, '0')
+  return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`
+}

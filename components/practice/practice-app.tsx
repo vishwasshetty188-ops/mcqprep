@@ -1,0 +1,92 @@
+'use client'
+
+import { useState } from 'react'
+import { SiteHeader } from '@/components/practice/site-header'
+import { Dashboard } from '@/components/practice/dashboard'
+import { QuizScreen } from '@/components/practice/quiz-screen'
+import { ResultsScreen } from '@/components/practice/results-screen'
+import { ReviewScreen } from '@/components/practice/review-screen'
+import {
+  gradeQuiz,
+  shuffle,
+  type Answers,
+  type Question,
+  type QuestionBank,
+  type QuizConfig,
+  type QuizResult,
+} from '@/lib/quiz'
+
+type View =
+  | { screen: 'dashboard' }
+  | { screen: 'quiz'; config: QuizConfig }
+  | { screen: 'results'; result: QuizResult }
+  | { screen: 'review'; result: QuizResult }
+
+let quizKey = 0
+
+export function PracticeApp({ bank }: { bank: QuestionBank }) {
+  const [view, setView] = useState<View>({ screen: 'dashboard' })
+
+  function go(next: View) {
+    setView(next)
+    window.scrollTo({ top: 0 })
+  }
+
+  function startQuiz(title: string, questions: Question[], timed: boolean) {
+    go({ screen: 'quiz', config: { key: ++quizKey, title, questions, timed } })
+  }
+
+  function finishQuiz(config: QuizConfig, answers: Answers, elapsedSec: number, timedOut: boolean) {
+    go({ screen: 'results', result: gradeQuiz(config, answers, elapsedSec, timedOut) })
+  }
+
+  function retry(result: QuizResult, includeUnanswered: boolean) {
+    const pool = result.items
+      .filter((item) => item.status === 'incorrect' || (includeUnanswered && item.status === 'unanswered'))
+      .map((item) => item.question)
+    if (pool.length === 0) return
+    startQuiz(
+      includeUnanswered ? 'Retry · Incorrect & skipped' : 'Retry · Incorrect answers',
+      shuffle(pool),
+      result.config.timed,
+    )
+  }
+
+  return (
+    <div className="min-h-dvh">
+      <SiteHeader
+        onHome={view.screen === 'quiz' ? undefined : () => go({ screen: 'dashboard' })}
+        totalQuestions={bank.questions.length}
+      />
+      <main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-6 sm:px-6 lg:pt-10">
+        {view.screen === 'dashboard' && <Dashboard bank={bank} onStart={startQuiz} />}
+        {view.screen === 'quiz' && (
+          <QuizScreen
+            key={view.config.key}
+            config={view.config}
+            onSubmit={(answers, elapsed, timedOut) => finishQuiz(view.config, answers, elapsed, timedOut)}
+            onExit={() => go({ screen: 'dashboard' })}
+          />
+        )}
+        {view.screen === 'results' && (
+          <ResultsScreen
+            result={view.result}
+            onReview={() => go({ screen: 'review', result: view.result })}
+            onRetry={(includeUnanswered) => retry(view.result, includeUnanswered)}
+            onRetake={() =>
+              startQuiz(view.result.config.title, shuffle(view.result.config.questions), view.result.config.timed)
+            }
+            onHome={() => go({ screen: 'dashboard' })}
+          />
+        )}
+        {view.screen === 'review' && (
+          <ReviewScreen
+            result={view.result}
+            onBack={() => go({ screen: 'results', result: view.result })}
+            onRetry={(includeUnanswered) => retry(view.result, includeUnanswered)}
+          />
+        )}
+      </main>
+    </div>
+  )
+}
