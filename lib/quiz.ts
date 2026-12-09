@@ -21,6 +21,12 @@ export interface Question {
   /** null until the correct answer has been verified and entered in the answer key. */
   answer: OptionKey | null
   explanation?: string
+  /**
+   * Display order of the ORIGINAL option keys for one quiz attempt, e.g. ['C','A','D','B']
+   * means the first displayed option (label A) is the original option C.
+   * Answers and the answer key always use the original keys, never displayed positions.
+   */
+  optionOrder?: readonly OptionKey[]
 }
 
 export function isOptionKey(value: unknown): value is OptionKey {
@@ -85,6 +91,25 @@ export function shuffle<T>(items: readonly T[]): T[] {
 export function pickRandom<T>(items: readonly T[], count: QuestionCount): T[] {
   const shuffled = shuffle(items)
   return count === 'all' ? shuffled : shuffled.slice(0, count)
+}
+
+/** Returns a copy of the question with a fresh random option order (original keys untouched). */
+export function withShuffledOptions(question: Question): Question {
+  return { ...question, optionOrder: shuffle(OPTION_KEYS) }
+}
+
+export function withShuffledOptionsAll(questions: readonly Question[]): Question[] {
+  return questions.map(withShuffledOptions)
+}
+
+/** Original option keys in the order they are displayed (defaults to A, B, C, D). */
+export function displayOrder(question: Question): readonly OptionKey[] {
+  return question.optionOrder ?? OPTION_KEYS
+}
+
+/** The label (A–D) shown for an original option key in this question's display order. */
+export function labelFor(question: Question, originalKey: OptionKey): OptionKey {
+  return OPTION_KEYS[displayOrder(question).indexOf(originalKey)]
 }
 
 export function gradeQuiz(

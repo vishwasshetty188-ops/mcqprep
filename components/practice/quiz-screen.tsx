@@ -9,7 +9,9 @@ import { cn } from '@/lib/utils'
 import {
   OPTION_KEYS,
   SECONDS_PER_QUESTION,
+  displayOrder,
   formatDuration,
+  labelFor,
   type Answers,
   type OptionKey,
   type QuizConfig,
@@ -94,12 +96,13 @@ export function QuizScreen({ config, onSubmit, onExit }: QuizScreenProps) {
     if (target?.closest('input, textarea, select, [contenteditable="true"]')) return
     const key = event.key.toUpperCase()
     const numeric = ['1', '2', '3', '4'].indexOf(event.key)
+    const order = displayOrder(current)
     if (OPTION_KEYS.includes(key as OptionKey)) {
       event.preventDefault()
-      select(key as OptionKey)
+      select(order[OPTION_KEYS.indexOf(key as OptionKey)])
     } else if (numeric >= 0) {
       event.preventDefault()
-      select(OPTION_KEYS[numeric])
+      select(order[numeric])
     } else if (event.key === 'ArrowRight') {
       event.preventDefault()
       goTo(index + 1)
@@ -190,7 +193,7 @@ export function QuizScreen({ config, onSubmit, onExit }: QuizScreenProps) {
           </h2>
 
           <div role="radiogroup" aria-label="Answer options" className="flex flex-col gap-3">
-            {OPTION_KEYS.map((key) => {
+            {displayOrder(current).map((key, position) => {
               const isSelected = selected === key
               const reveal = locked && keyAvailable
               const isCorrectOption = reveal && key === current.answer
@@ -230,7 +233,7 @@ export function QuizScreen({ config, onSubmit, onExit }: QuizScreenProps) {
                             : 'bg-card text-muted-foreground',
                     )}
                   >
-                    {key}
+                    {OPTION_KEYS[position]}
                   </span>
                   <span className="whitespace-pre-line pt-0.5 leading-relaxed">{current.options[key]}</span>
                   {isCorrectOption && <CheckCircle2 className="ml-auto mt-0.5 size-5 shrink-0 text-success" aria-label="Correct answer" />}
@@ -264,7 +267,7 @@ export function QuizScreen({ config, onSubmit, onExit }: QuizScreenProps) {
                   ? 'Answer key unavailable — this question is not scored.'
                   : selected === current.answer
                     ? 'Correct'
-                    : `Incorrect — the correct answer is ${current.answer}.`}
+                    : `Incorrect — the correct answer is ${labelFor(current, current.answer!)}.`}
               </span>
             </div>
           )}

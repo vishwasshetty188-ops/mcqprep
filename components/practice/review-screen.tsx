@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { ArrowLeft, Check, RotateCcw, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { OPTION_KEYS, type ItemStatus, type QuizResult } from '@/lib/quiz'
+import { OPTION_KEYS, displayOrder, type ItemStatus, type QuizResult } from '@/lib/quiz'
 
 interface ReviewScreenProps {
   result: QuizResult
@@ -99,7 +99,7 @@ export function ReviewScreen({ result, onBack, onRetry }: ReviewScreenProps) {
               </div>
               <h2 className="whitespace-pre-line text-pretty font-medium leading-relaxed">{question.question}</h2>
               <ul className="flex flex-col gap-2">
-                {OPTION_KEYS.map((key) => {
+                {displayOrder(question).map((key, position) => {
                   const isAnswer = key === question.answer
                   const isWrongPick = key === selected && !isAnswer && question.answer !== null
                   const isUnscoredPick = key === selected && question.answer === null
@@ -120,7 +120,7 @@ export function ReviewScreen({ result, onBack, onRetry }: ReviewScreenProps) {
                           isWrongPick && 'border-destructive bg-destructive text-destructive-foreground',
                         )}
                       >
-                        {key}
+                        {OPTION_KEYS[position]}
                       </span>
                       <span className="flex-1 whitespace-pre-line pt-0.5 leading-relaxed">{question.options[key]}</span>
                       {isAnswer && (

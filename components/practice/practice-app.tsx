@@ -10,6 +10,7 @@ import { AnswerKeyScreen } from '@/components/practice/answer-key-screen'
 import {
   gradeQuiz,
   shuffle,
+  withShuffledOptionsAll,
   type Answers,
   type Question,
   type QuestionBank,
@@ -36,7 +37,7 @@ export function PracticeApp({ bank, canEditAnswers }: { bank: QuestionBank; canE
   }
 
   function startQuiz(title: string, questions: Question[], timed: boolean, mode: QuizMode) {
-    go({ screen: 'quiz', config: { key: ++quizKey, mode, title, questions, timed } })
+    go({ screen: 'quiz', config: { key: ++quizKey, mode, title, questions: withShuffledOptionsAll(questions), timed } })
   }
 
   function finishQuiz(config: QuizConfig, answers: Answers, elapsedSec: number, timedOut: boolean) {
