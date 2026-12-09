@@ -19,9 +19,10 @@ import {
 interface DashboardProps {
   bank: QuestionBank
   onStart: (title: string, questions: Question[], timed: boolean) => void
+  onOpenAnswerKey: () => void
 }
 
-export function Dashboard({ bank, onStart }: DashboardProps) {
+export function Dashboard({ bank, onStart, onOpenAnswerKey }: DashboardProps) {
   const [scope, setScope] = useState<Scope>('all')
   const [count, setCount] = useState<QuestionCount>(20)
   const [timed, setTimed] = useState(true)
@@ -29,6 +30,7 @@ export function Dashboard({ bank, onStart }: DashboardProps) {
   const pool = scope === 'all' ? bank.questions : bank.questions.filter((q) => q.unitId === scope)
   const quizLength = count === 'all' ? pool.length : Math.min(count, pool.length)
   const scopeLabel = scope === 'all' ? 'All units' : bank.units.find((u) => u.id === scope)?.name ?? ''
+  const verifiedInPool = pool.filter((q) => q.answer !== null).length
 
   const scopeOptions: { id: Scope; name: string; caption: string; count: number; numeral: string }[] = [
     ...bank.units.map((unit, index) => ({
@@ -210,6 +212,19 @@ export function Dashboard({ bank, onStart }: DashboardProps) {
               Start practice
             </Button>
           </div>
+          {pool.length > 0 && verifiedInPool < pool.length && (
+            <p className="-mt-2 text-pretty text-sm leading-relaxed text-muted-foreground" role="status">
+              {verifiedInPool} of {pool.length} questions in {scopeLabel} have a verified answer. The rest still appear
+              for practice but are not scored.{' '}
+              <button
+                type="button"
+                onClick={onOpenAnswerKey}
+                className="rounded font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                Enter answers
+              </button>
+            </p>
+          )}
           {pool.length === 0 && (
             <p className="-mt-2 text-sm text-muted-foreground" role="status">
               No questions imported for {scopeLabel} yet. Add them to the question bank to start practising.
@@ -217,7 +232,7 @@ export function Dashboard({ bank, onStart }: DashboardProps) {
           )}
         </section>
 
-        <BankStatus bank={bank} />
+        <BankStatus bank={bank} onOpenAnswerKey={onOpenAnswerKey} />
       </div>
     </div>
   )

@@ -14,17 +14,27 @@ export const SECONDS_PER_QUESTION = 60
 export interface Question {
   id: string
   unitId: UnitId
+  number: number | null
+  topic: string | null
   question: string
   options: Record<OptionKey, string>
-  answer: OptionKey
+  /** null until the correct answer has been verified and entered in the answer key. */
+  answer: OptionKey | null
   explanation?: string
 }
+
+export function isOptionKey(value: unknown): value is OptionKey {
+  return typeof value === 'string' && (OPTION_KEYS as readonly string[]).includes(value)
+}
+
+export const UNIT_LABEL: Record<UnitId, string> = { 'unit-1': 'Unit 1', 'unit-2': 'Unit 2', 'unit-3': 'Unit 3' }
 
 export interface UnitSummary {
   id: UnitId
   name: string
   file: string
   questionCount: number
+  verifiedCount: number
   issues: string[]
 }
 
@@ -43,7 +53,8 @@ export interface QuizConfig {
   timed: boolean
 }
 
-export type ItemStatus = 'correct' | 'incorrect' | 'unanswered'
+/** 'unscored' = the question has no verified answer yet, so it never counts toward the score. */
+export type ItemStatus = 'correct' | 'incorrect' | 'unanswered' | 'unscored'
 
 export interface GradedItem {
   question: Question
@@ -79,14 +90,17 @@ export function gradeQuiz(
   elapsedSec: number,
   timedOut: boolean,
 ): QuizResult {
-  const counts: Record<ItemStatus, number> = { correct: 0, incorrect: 0, unanswered: 0 }
+  const counts: Record<ItemStatus, number> = { correct: 0, incorrect: 0, unanswered: 0, unscored: 0 }
   const items = config.questions.map<GradedItem>((question) => {
     const selected = answers[question.id]
-    const status: ItemStatus = !selected
-      ? 'unanswered'
-      : selected === question.answer
-        ? 'correct'
-        : 'incorrect'
+    const status: ItemStatus =
+      question.answer === null
+        ? 'unscored'
+        : !selected
+          ? 'unanswered'
+          : selected === question.answer
+            ? 'correct'
+            : 'incorrect'
     counts[status]++
     return { question, selected, status }
   })

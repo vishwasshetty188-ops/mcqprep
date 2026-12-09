@@ -1,4 +1,4 @@
-import { CheckCircle2, CircleDashed, Clock, Home, ListChecks, RotateCcw, XCircle } from 'lucide-react'
+import { CheckCircle2, CircleDashed, Clock, HelpCircle, Home, ListChecks, RotateCcw, XCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { UNIT_IDS, formatDuration, type QuizResult } from '@/lib/quiz'
@@ -23,7 +23,8 @@ function verdict(percent: number) {
 export function ResultsScreen({ result, onReview, onRetry, onRetake, onHome }: ResultsScreenProps) {
   const { counts, items, elapsedSec, timedOut } = result
   const total = items.length
-  const percent = total === 0 ? 0 : Math.round((counts.correct / total) * 100)
+  const scored = total - counts.unscored
+  const percent = scored === 0 ? 0 : Math.round((counts.correct / scored) * 100)
   const answered = counts.correct + counts.incorrect
   const accuracy = answered === 0 ? 0 : Math.round((counts.correct / answered) * 100)
 
@@ -32,9 +33,13 @@ export function ResultsScreen({ result, onReview, onRetry, onRetake, onHome }: R
     { label: 'Incorrect', value: counts.incorrect, icon: XCircle, tone: 'text-destructive', bar: 'bg-destructive' },
     { label: 'Unanswered', value: counts.unanswered, icon: CircleDashed, tone: 'text-muted-foreground', bar: 'bg-muted-foreground/40' },
   ]
+  const barStats = [
+    ...stats,
+    { label: 'Not scored', value: counts.unscored, icon: HelpCircle, tone: 'text-muted-foreground', bar: 'bg-border' },
+  ]
 
   const byUnit = UNIT_IDS.map((unitId) => {
-    const unitItems = items.filter((item) => item.question.unitId === unitId)
+    const unitItems = items.filter((item) => item.question.unitId === unitId && item.status !== 'unscored')
     return {
       unitId,
       total: unitItems.length,
@@ -48,17 +53,26 @@ export function ResultsScreen({ result, onReview, onRetry, onRetake, onHome }: R
         <div className="flex flex-col gap-1">
           <p className="font-mono text-xs uppercase tracking-widest text-primary">Your score</p>
           <p className="flex items-baseline gap-2">
-            <span className="font-mono text-6xl font-semibold tracking-tight">{percent}%</span>
+            <span className="font-mono text-6xl font-semibold tracking-tight">{scored === 0 ? '—' : `${percent}%`}</span>
           </p>
           <p className="font-mono text-sm text-muted-foreground">
-            {counts.correct} of {total} correct
+            {counts.correct} of {scored} scored correct
           </p>
         </div>
         <div className="flex flex-col gap-4">
-          <h1 className="text-balance text-2xl font-semibold tracking-tight">{verdict(percent)}</h1>
+          <h1 className="text-balance text-2xl font-semibold tracking-tight">
+            {scored === 0 ? 'Practice complete — none of these questions have verified answers yet.' : verdict(percent)}
+          </h1>
           <p className="text-sm text-muted-foreground">{result.config.title}</p>
+          {counts.unscored > 0 && (
+            <p className="flex items-start gap-2 rounded-xl bg-muted p-3 text-sm leading-relaxed text-secondary-foreground">
+              <HelpCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              {counts.unscored} {counts.unscored === 1 ? 'question has' : 'questions have'} no verified answer yet, so{' '}
+              {counts.unscored === 1 ? 'it was' : 'they were'} left out of your score.
+            </p>
+          )}
           <div className="flex h-3 w-full overflow-hidden rounded-full bg-muted" aria-hidden="true">
-            {stats.map((stat) =>
+            {barStats.map((stat) =>
               stat.value > 0 ? (
                 <div key={stat.label} className={stat.bar} style={{ width: `${(stat.value / total) * 100}%` }} />
               ) : null,
@@ -96,7 +110,7 @@ export function ResultsScreen({ result, onReview, onRetry, onRetake, onHome }: R
         ))}
       </section>
 
-      {byUnit.length > 1 && (
+      {byUnit.length > 1 && scored > 0 && (
         <section className="flex flex-col gap-4 rounded-2xl border bg-card p-5 sm:p-6">
           <h2 className="text-sm font-semibold">By unit</h2>
           <ul className="flex flex-col gap-3">

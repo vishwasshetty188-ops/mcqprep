@@ -6,6 +6,7 @@ import { Dashboard } from '@/components/practice/dashboard'
 import { QuizScreen } from '@/components/practice/quiz-screen'
 import { ResultsScreen } from '@/components/practice/results-screen'
 import { ReviewScreen } from '@/components/practice/review-screen'
+import { AnswerKeyScreen } from '@/components/practice/answer-key-screen'
 import {
   gradeQuiz,
   shuffle,
@@ -21,10 +22,11 @@ type View =
   | { screen: 'quiz'; config: QuizConfig }
   | { screen: 'results'; result: QuizResult }
   | { screen: 'review'; result: QuizResult }
+  | { screen: 'answer-key' }
 
 let quizKey = 0
 
-export function PracticeApp({ bank }: { bank: QuestionBank }) {
+export function PracticeApp({ bank, canEditAnswers }: { bank: QuestionBank; canEditAnswers: boolean }) {
   const [view, setView] = useState<View>({ screen: 'dashboard' })
 
   function go(next: View) {
@@ -56,10 +58,18 @@ export function PracticeApp({ bank }: { bank: QuestionBank }) {
     <div className="min-h-dvh">
       <SiteHeader
         onHome={view.screen === 'quiz' ? undefined : () => go({ screen: 'dashboard' })}
+        onAnswerKey={
+          view.screen === 'quiz' || view.screen === 'answer-key' ? undefined : () => go({ screen: 'answer-key' })
+        }
         totalQuestions={bank.questions.length}
       />
       <main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-6 sm:px-6 lg:pt-10">
-        {view.screen === 'dashboard' && <Dashboard bank={bank} onStart={startQuiz} />}
+        {view.screen === 'dashboard' && (
+          <Dashboard bank={bank} onStart={startQuiz} onOpenAnswerKey={() => go({ screen: 'answer-key' })} />
+        )}
+        {view.screen === 'answer-key' && (
+          <AnswerKeyScreen bank={bank} canEdit={canEditAnswers} onBack={() => go({ screen: 'dashboard' })} />
+        )}
         {view.screen === 'quiz' && (
           <QuizScreen
             key={view.config.key}

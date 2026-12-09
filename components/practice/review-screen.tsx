@@ -19,6 +19,7 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: 'incorrect', label: 'Incorrect' },
   { id: 'unanswered', label: 'Unanswered' },
   { id: 'correct', label: 'Correct' },
+  { id: 'unscored', label: 'Not scored' },
 ]
 
 const UNIT_LABEL: Record<string, string> = { 'unit-1': 'Unit 1', 'unit-2': 'Unit 2', 'unit-3': 'Unit 3' }
@@ -27,10 +28,12 @@ const STATUS_STYLE: Record<ItemStatus, { label: string; className: string }> = {
   correct: { label: 'Correct', className: 'bg-success/10 text-success' },
   incorrect: { label: 'Incorrect', className: 'bg-destructive/10 text-destructive' },
   unanswered: { label: 'Unanswered', className: 'bg-muted text-muted-foreground' },
+  unscored: { label: 'Answer not verified', className: 'border border-dashed text-muted-foreground' },
 }
 
 export function ReviewScreen({ result, onBack, onRetry }: ReviewScreenProps) {
   const [filter, setFilter] = useState<Filter>(result.counts.incorrect > 0 ? 'incorrect' : 'all')
+  const filters = FILTERS.filter((f) => f.id !== 'unscored' || result.counts.unscored > 0)
   const numbered = result.items.map((item, i) => ({ ...item, number: i + 1 }))
   const visible = filter === 'all' ? numbered : numbered.filter((item) => item.status === filter)
   const countFor = (id: Filter) => (id === 'all' ? result.items.length : result.counts[id])
@@ -55,7 +58,7 @@ export function ReviewScreen({ result, onBack, onRetry }: ReviewScreenProps) {
       </div>
 
       <div role="tablist" aria-label="Filter questions" className="flex gap-1 overflow-x-auto rounded-xl bg-muted p-1">
-        {FILTERS.map((f) => {
+        {filters.map((f) => {
           const active = filter === f.id
           return (
             <button
@@ -98,7 +101,8 @@ export function ReviewScreen({ result, onBack, onRetry }: ReviewScreenProps) {
               <ul className="flex flex-col gap-2">
                 {OPTION_KEYS.map((key) => {
                   const isAnswer = key === question.answer
-                  const isWrongPick = key === selected && !isAnswer
+                  const isWrongPick = key === selected && !isAnswer && question.answer !== null
+                  const isUnscoredPick = key === selected && question.answer === null
                   return (
                     <li
                       key={key}
@@ -106,6 +110,7 @@ export function ReviewScreen({ result, onBack, onRetry }: ReviewScreenProps) {
                         'flex items-start gap-3 rounded-xl border p-3 text-sm',
                         isAnswer && 'border-success/50 bg-success/10',
                         isWrongPick && 'border-destructive/50 bg-destructive/10',
+                        isUnscoredPick && 'border-primary/50 bg-accent',
                       )}
                     >
                       <span
@@ -123,6 +128,9 @@ export function ReviewScreen({ result, onBack, onRetry }: ReviewScreenProps) {
                           <Check className="size-3.5" aria-hidden="true" />
                           {key === selected ? 'Your answer' : 'Correct answer'}
                         </span>
+                      )}
+                      {isUnscoredPick && (
+                        <span className="shrink-0 pt-0.5 text-xs font-medium text-primary">Your answer</span>
                       )}
                       {isWrongPick && (
                         <span className="flex shrink-0 items-center gap-1 pt-0.5 text-xs font-medium text-destructive">

@@ -1,8 +1,9 @@
-import unit1 from '@/data/question-bank/unit-1.json'
-import unit2 from '@/data/question-bank/unit-2.json'
-import unit3 from '@/data/question-bank/unit-3.json'
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
 import {
   OPTION_KEYS,
+  UNIT_IDS,
+  UNIT_LABEL,
   type OptionKey,
   type Question,
   type QuestionBank,
@@ -12,11 +13,9 @@ import {
 
 export const EXPECTED_TOTAL_QUESTIONS = 290
 
-const UNIT_SOURCES: { id: UnitId; name: string; file: string; data: unknown }[] = [
-  { id: 'unit-1', name: 'Unit 1', file: 'data/question-bank/unit-1.json', data: unit1 },
-  { id: 'unit-2', name: 'Unit 2', file: 'data/question-bank/unit-2.json', data: unit2 },
-  { id: 'unit-3', name: 'Unit 3', file: 'data/question-bank/unit-3.json', data: unit3 },
-]
+export function unitFilePath(unitId: UnitId) {
+  return path.join(process.cwd(), 'data', 'question-bank', `${unitId}.json`)
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -29,9 +28,7 @@ function readText(value: unknown): string | null {
   return trimmed.length > 0 ? trimmed : null
 }
 
-/**
- * Accepts options either as an object keyed A–D or as an array of exactly four strings.
- */
+/** Accepts options keyed A–D (or a–d) or as an array of exactly four strings. */
 function readOptions(raw: unknown): Record<OptionKey, string> | string {
   const values: unknown[] = Array.isArray(raw)
     ? raw
@@ -48,16 +45,35 @@ function readOptions(raw: unknown): Record<OptionKey, string> | string {
   return options
 }
 
-function parseUnit(source: (typeof UNIT_SOURCES)[number], seenIds: Set<string>) {
+/** null/missing means "not verified yet" — the question is kept but not scored. */
+function readAnswer(raw: unknown): OptionKey | null | 'invalid' {
+  if (raw === null || raw === undefined || raw === '') return null
+  const letter = readText(raw)?.toUpperCase()
+  return letter && (OPTION_KEYS as readonly string[]).includes(letter) ? (letter as OptionKey) : 'invalid'
+}
+
+async function readUnitFile(unitId: UnitId): Promise<unknown> {
+  try {
+    return JSON.parse(await readFile(unitFilePath(unitId), 'utf8'))
+  } catch (error) {
+    return error instanceof SyntaxError ? { parseError: error.message } : []
+  }
+}
+
+function parseUnit(unitId: UnitId, data: unknown, seenIds: Set<string>) {
   const issues: string[] = []
   const questions: Question[] = []
 
-  if (!Array.isArray(source.data)) {
-    issues.push('File must contain a JSON array of questions.')
+  if (!Array.isArray(data)) {
+    issues.push(
+      isRecord(data) && typeof data.parseError === 'string'
+        ? `File is not valid JSON: ${data.parseError}`
+        : 'File must contain a JSON array of questions.',
+    )
     return { questions, issues }
   }
 
-  source.data.forEach((entry, index) => {
+  data.forEach((entry, index) => {
     const label = `Question #${index + 1}`
     if (!isRecord(entry)) {
       issues.push(`${label}: must be an object.`)
@@ -76,25 +92,25 @@ function parseUnit(source: (typeof UNIT_SOURCES)[number], seenIds: Set<string>) 
       return
     }
 
-    const answer = readText(entry.answer)?.toUpperCase()
-    if (!answer || !OPTION_KEYS.includes(answer as OptionKey)) {
-      issues.push(`${label}: "answer" must be one of A, B, C or D.`)
-      return
-    }
-
-    const id = readText(entry.id) ?? `${source.id}-${index + 1}`
+    const id = readText(entry.id) ?? `${unitId}-${index + 1}`
     if (seenIds.has(id)) {
       issues.push(`${label}: duplicate id "${id}".`)
       return
     }
     seenIds.add(id)
 
+    const answer = readAnswer(entry.answer ?? entry.correct_answer)
+    if (answer === 'invalid') issues.push(`${id}: answer must be A, B, C, D or null — treated as not verified.`)
+
+    const number = typeof entry.number === 'number' ? entry.number : null
     questions.push({
       id,
-      unitId: source.id,
+      unitId,
+      number,
+      topic: readText(entry.topic),
       question: text,
       options,
-      answer: answer as OptionKey,
+      answer: answer === 'invalid' ? null : answer,
       explanation: readText(entry.explanation) ?? undefined,
     })
   })
@@ -102,19 +118,20 @@ function parseUnit(source: (typeof UNIT_SOURCES)[number], seenIds: Set<string>) 
   return { questions, issues }
 }
 
-export function loadQuestionBank(): QuestionBank {
+export async function loadQuestionBank(): Promise<QuestionBank> {
   const seenIds = new Set<string>()
   const units: UnitSummary[] = []
   const questions: Question[] = []
 
-  for (const source of UNIT_SOURCES) {
-    const parsed = parseUnit(source, seenIds)
+  for (const unitId of UNIT_IDS) {
+    const parsed = parseUnit(unitId, await readUnitFile(unitId), seenIds)
     questions.push(...parsed.questions)
     units.push({
-      id: source.id,
-      name: source.name,
-      file: source.file,
+      id: unitId,
+      name: UNIT_LABEL[unitId],
+      file: `data/question-bank/${unitId}.json`,
       questionCount: parsed.questions.length,
+      verifiedCount: parsed.questions.filter((q) => q.answer !== null).length,
       issues: parsed.issues,
     })
   }

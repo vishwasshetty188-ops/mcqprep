@@ -1,1 +1,1302 @@
-[]
+[
+  {
+    "id": "U2-001",
+    "number": 1,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Sustainability in Indian Knowledge Systems mainly emphasizes:",
+    "options": {
+      "A": "Harmony between humans and nature",
+      "B": "Exploitation of natural resources",
+      "C": "Industrial expansion",
+      "D": "Urban development"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-002",
+    "number": 2,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Vedic texts view nature as:",
+    "options": {
+      "A": "Sacred and life-sustaining",
+      "B": "A resource to be consumed",
+      "C": "Separate from human life",
+      "D": "Economically insignificant"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-003",
+    "number": 3,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Which of the following reflects environmental awareness in Vedic thought?",
+    "options": {
+      "A": "Panchamahabhutas",
+      "B": "Industrialization",
+      "C": "Urban planning",
+      "D": "Capitalism"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-004",
+    "number": 4,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Traditional Indian architecture is considered sustainable because it:",
+    "options": {
+      "A": "Adapts to climate and environment",
+      "B": "Uses imported materials",
+      "C": "Depends on air-conditioning",
+      "D": "Avoids natural light"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-005",
+    "number": 5,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Vastu Shastra mainly deals with:",
+    "options": {
+      "A": "Spatial harmony and energy balance",
+      "B": "Decoration of buildings",
+      "C": "Structural engineering",
+      "D": "Urban commercialization"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-006",
+    "number": 6,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Stepwells (Baolis/Vavs) were primarily built for:",
+    "options": {
+      "A": "Water conservation and access",
+      "B": "Storage of grains",
+      "C": "Religious ceremonies only",
+      "D": "Military use"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-007",
+    "number": 7,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Johads are traditional structures used for:",
+    "options": {
+      "A": "Rainwater harvesting",
+      "B": "Irrigation through canals",
+      "C": "Flood control dams",
+      "D": "Temple construction"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-008",
+    "number": 8,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Water harvesting systems in ancient India helped in:",
+    "options": {
+      "A": "Ensuring water availability during dry seasons",
+      "B": "Increasing water wastage",
+      "C": "Promoting urban flooding",
+      "D": "Reducing agricultural activity"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-009",
+    "number": 9,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Ancient Indian agricultural practices focused on:",
+    "options": {
+      "A": "Long-term soil fertility",
+      "B": "Chemical fertilizers",
+      "C": "Monoculture farming",
+      "D": "Mechanized farming"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-010",
+    "number": 10,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Crop rotation was practiced mainly to:",
+    "options": {
+      "A": "Improve soil nutrients",
+      "B": "Increase soil erosion",
+      "C": "Reduce crop yield",
+      "D": "Increase pests"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-011",
+    "number": 11,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Organic manure in traditional farming was obtained from:",
+    "options": {
+      "A": "Animal and plant waste",
+      "B": "B) Factories",
+      "C": "C) Chemical industries",
+      "D": "D) Imported materials"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-012",
+    "number": 12,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Sacred groves in India were protected to:",
+    "options": {
+      "A": "Promote biodiversity conservation",
+      "B": "B) Increase urban land",
+      "C": "C) Expand agriculture",
+      "D": "D) Support industries"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-013",
+    "number": 13,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Terrace farming helped in:",
+    "options": {
+      "A": "Preventing soil erosion",
+      "B": "B) Flooding agricultural land",
+      "C": "C) Reducing productivity",
+      "D": "D) Eliminating irrigation"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-014",
+    "number": 14,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Post-Vedic sustainability practices emphasized:",
+    "options": {
+      "A": "Resource regeneration",
+      "B": "B) Resource exhaustion",
+      "C": "C) Industrial dependence",
+      "D": "D) Urban expansion"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-015",
+    "number": 15,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Traditional Indian houses were eco-friendly because they used:",
+    "options": {
+      "A": "Local materials and designs",
+      "B": "B) Glass and steel",
+      "C": "C) Imported construction methods",
+      "D": "D) Artificial insulation only"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-016",
+    "number": 16,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Environmental ethics in IKS encourage:",
+    "options": {
+      "A": "Responsible use of natural resources",
+      "B": "Human dominance over nature",
+      "C": "Rapid industrial growth",
+      "D": "Commercial exploitation"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-017",
+    "number": 17,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Community-based resource management was important because:",
+    "options": {
+      "A": "Resources were shared and protected collectively",
+      "B": "It discouraged cooperation",
+      "C": "It reduced environmental awareness",
+      "D": "It promoted inequality"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-018",
+    "number": 18,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Rainwater harvesting was essential in ancient India due to:",
+    "options": {
+      "A": "Seasonal rainfall patterns",
+      "B": "Absence of rivers",
+      "C": "Lack of technology",
+      "D": "Excess water availability"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-019",
+    "number": 19,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Environmental sustainability in IKS aims at:",
+    "options": {
+      "A": "Long-term ecological balance",
+      "B": "Short-term benefits",
+      "C": "Immediate economic gain",
+      "D": "Rapid modernization"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-020",
+    "number": 20,
+    "topic": "UNIT – II   Scientific and Technological Sustainability Practices (1-20)",
+    "question": "Which modern concept aligns closely with traditional sustainability practices?",
+    "options": {
+      "A": "Regenerative and circular practices",
+      "B": "Linear economy",
+      "C": "Over-industrialization",
+      "D": "Resource monopolization"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-021",
+    "number": 21,
+    "topic": "UNIT – II   Economic & Industrial Contributions (21–30)",
+    "question": "Indian Knowledge Systems contributed to the pharmaceutical industry mainly through:",
+    "options": {
+      "A": "Ayurveda and herbal medicine",
+      "B": "Synthetic drug production",
+      "C": "Imported medical systems",
+      "D": "Chemical-based treatments"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-022",
+    "number": 22,
+    "topic": "UNIT – II   Economic & Industrial Contributions (21–30)",
+    "question": "Traditional Indian agriculture promoted economic sustainability by:",
+    "options": {
+      "A": "Use of indigenous seeds and practices",
+      "B": "Excessive use of chemicals",
+      "C": "Dependence on imports",
+      "D": "Industrial monoculture"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-023",
+    "number": 23,
+    "topic": "UNIT – II   Economic & Industrial Contributions (21–30)",
+    "question": "Handicrafts in traditional India were important because they:",
+    "options": {
+      "A": "Supported local economies and skills",
+      "B": "Reduced employment",
+      "C": "Encouraged mass industrialization",
+      "D": "Replaced agriculture"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-024",
+    "number": 24,
+    "topic": "UNIT – II   Economic & Industrial Contributions (21–30)",
+    "question": "The Indian textile tradition is best known for:",
+    "options": {
+      "A": "Handloom and natural dyes",
+      "B": "Synthetic fabrics",
+      "C": "Machine-only production",
+      "D": "Imported raw materials"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-025",
+    "number": 25,
+    "topic": "UNIT – II   Economic & Industrial Contributions (21–30)",
+    "question": "Khadi and handloom industries reflect IKS values of:",
+    "options": {
+      "A": "Eco-friendly and self-reliant production",
+      "B": "Fast fashion",
+      "C": "Luxury consumption",
+      "D": "Industrial dominance"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-026",
+    "number": 26,
+    "topic": "UNIT – II   Economic & Industrial Contributions (21–30)",
+    "question": "Traditional cosmetics in India were mainly prepared using:",
+    "options": {
+      "A": "Natural herbs and plant extracts",
+      "B": "Chemical compounds",
+      "C": "Petroleum products",
+      "D": "Artificial fragrances"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-027",
+    "number": 27,
+    "topic": "UNIT – II   Economic & Industrial Contributions (21–30)",
+    "question": "Which sector benefited from IKS knowledge of plant-based formulations?",
+    "options": {
+      "A": "Pharmaceuticals",
+      "B": "Mining",
+      "C": "Heavy engineering",
+      "D": "Aviation"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-028",
+    "number": 28,
+    "topic": "UNIT – II   Economic & Industrial Contributions (21–30)",
+    "question": "Eco-friendly innovations in IKS emphasize:",
+    "options": {
+      "A": "Sustainable use of natural resources",
+      "B": "Maximum waste generation",
+      "C": "Short-term profit",
+      "D": "Industrial pollution"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-029",
+    "number": 29,
+    "topic": "UNIT – II   Economic & Industrial Contributions (21–30)",
+    "question": "Traditional industries in India were largely based on:",
+    "options": {
+      "A": "Community-based production systems",
+      "B": "Centralized factories",
+      "C": "Foreign investment",
+      "D": "Automated machinery"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-030",
+    "number": 30,
+    "topic": "UNIT – II   Economic & Industrial Contributions (21–30)",
+    "question": "Economic practices in Indian Knowledge Systems aimed at:",
+    "options": {
+      "A": "Balanced livelihood and sustainability",
+      "B": "Profit maximization alone",
+      "C": "Rapid urbanization",
+      "D": "Resource exploitation"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-031",
+    "number": 31,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "Ayurveda originated in:",
+    "options": {
+      "A": "Ancient India",
+      "B": "Medieval India",
+      "C": "Modern India",
+      "D": "Colonial India"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-032",
+    "number": 32,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "The word ‘Ayurveda’ literally means:",
+    "options": {
+      "A": "Science of life",
+      "B": "Science of medicine",
+      "C": "Art of healing",
+      "D": "Path of spirituality"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-033",
+    "number": 33,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "Which of the following is NOT one of the Tridoshas?",
+    "options": {
+      "A": "Agni",
+      "B": "Vata",
+      "C": "Pitta",
+      "D": "Kapha"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-034",
+    "number": 34,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "Vata dosha is primarily associated with:",
+    "options": {
+      "A": "Movement and communication",
+      "B": "Digestion and metabolism",
+      "C": "Structure and stability",
+      "D": "Immunity"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-035",
+    "number": 35,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "Pitta dosha mainly governs:",
+    "options": {
+      "A": "Digestion and metabolism",
+      "B": "Circulation and movement",
+      "C": "Growth and lubrication",
+      "D": "Stability and strength"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-036",
+    "number": 36,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "Kapha dosha is related to:",
+    "options": {
+      "A": "Structure and immunity",
+      "B": "Heat and transformation",
+      "C": "Movement and respiration",
+      "D": "Digestion only"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-037",
+    "number": 37,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "Yoga in Ayurveda primarily aims at:",
+    "options": {
+      "A": "Mental and spiritual well-being",
+      "B": "Physical fitness alone",
+      "C": "Competitive performance",
+      "D": "Muscle building"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-038",
+    "number": 38,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "Panchakarma in Ayurveda refers to:",
+    "options": {
+      "A": "Five cleansing and detoxification therapies",
+      "B": "Five yoga postures",
+      "C": "Five dietary rules",
+      "D": "Five herbal medicines"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-039",
+    "number": 39,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "Rejuvenation practices in Ayurveda are known as:",
+    "options": {
+      "A": "Rasayana",
+      "B": "Shodhana",
+      "C": "Abhyanga",
+      "D": "Pranayama"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-040",
+    "number": 40,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "Ayurvedic healing is considered holistic because it:",
+    "options": {
+      "A": "Addresses body, mind, and lifestyle",
+      "B": "Treats symptoms only",
+      "C": "Focuses only on medicines",
+      "D": "Depends on surgery"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-041",
+    "number": 41,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "Traditional Knowledge (TK) refers to:",
+    "options": {
+      "A": "Knowledge passed through generations within communities",
+      "B": "Modern industrial techniques",
+      "C": "Imported scientific methods",
+      "D": "Digitally generated data"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-042",
+    "number": 42,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "TK plays an important role in environmental conservation by:",
+    "options": {
+      "A": "Encouraging sustainable use of natural resources",
+      "B": "Promoting resource exploitation",
+      "C": "Supporting industrial pollution",
+      "D": "Ignoring ecological balance"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-043",
+    "number": 43,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "Traditional Knowledge contributes to green technologies mainly through:",
+    "options": {
+      "A": "Nature-based and low-impact solutions",
+      "B": "High-energy consumption methods",
+      "C": "Chemical-intensive processes",
+      "D": "Large-scale industrial systems"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-044",
+    "number": 44,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "Which of the following is an example of TK-based environmental practice?",
+    "options": {
+      "A": "Sacred grove protection",
+      "B": "Nuclear power generation",
+      "C": "Space technology",
+      "D": "Heavy industrial manufacturing"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-045",
+    "number": 45,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "Traditional water management practices are considered innovative because they:",
+    "options": {
+      "A": "Use locally available materials and knowledge",
+      "B": "Require advanced machinery",
+      "C": "Depend on external energy sources",
+      "D": "Are highly expensive"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-046",
+    "number": 46,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "Green technologies inspired by TK mainly aim to:",
+    "options": {
+      "A": "Reduce environmental impact",
+      "B": "Maximize profits",
+      "C": "Increase resource extraction",
+      "D": "Promote urbanization"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-047",
+    "number": 47,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "Community participation is central to TK-based sustainability because:",
+    "options": {
+      "A": "Environmental management is collectively practiced",
+      "B": "Knowledge is individually owned",
+      "C": "It reduces cooperation",
+      "D": "It encourages competition"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-048",
+    "number": 48,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "Traditional agricultural knowledge supports sustainability by:",
+    "options": {
+      "A": "Maintaining soil fertility and biodiversity",
+      "B": "Encouraging monoculture",
+      "C": "Increasing chemical use",
+      "D": "Reducing crop diversity"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-049",
+    "number": 49,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "TK-based innovations are often described as eco-friendly because they:",
+    "options": {
+      "A": "Work in harmony with nature",
+      "B": "Depend on fossil fuels",
+      "C": "Focus on rapid industrial growth",
+      "D": "Ignore ecological limits"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-050",
+    "number": 50,
+    "topic": "UNIT – II   Holistic Healthcare & TK Sustainability (31–50)",
+    "question": "The main objective of using TK in environmental conservation is to:",
+    "options": {
+      "A": "Ensure long-term ecological balance",
+      "B": "Achieve short-term benefits",
+      "C": "Increase industrial output",
+      "D": "Promote urban expansion"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-051",
+    "number": 51,
+    "topic": "UNIT – II   Government Initiatives & Traditional Knowledge (51–60)",
+    "question": "The main aim of government initiatives related to Traditional Knowledge is to:",
+    "options": {
+      "A": "Preserve and protect indigenous knowledge",
+      "B": "Replace traditional systems",
+      "C": "Promote industrial exploitation",
+      "D": "Encourage foreign technologies"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-052",
+    "number": 52,
+    "topic": "UNIT – II   Government Initiatives & Traditional Knowledge (51–60)",
+    "question": "The Traditional Knowledge Digital Library (TKDL) was established to:",
+    "options": {
+      "A": "Prevent misuse and misappropriation of traditional knowledge",
+      "B": "Promote modern patents only",
+      "C": "Replace classical Indian texts",
+      "D": "Support industrial monopolies"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-053",
+    "number": 53,
+    "topic": "UNIT – II   Government Initiatives & Traditional Knowledge (51–60)",
+    "question": "TKDL mainly contains information related to:",
+    "options": {
+      "A": "Traditional medicinal knowledge of India",
+      "B": "Modern engineering techniques",
+      "C": "Computer science databases",
+      "D": "Space research data"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-054",
+    "number": 54,
+    "topic": "UNIT – II   Government Initiatives & Traditional Knowledge (51–60)",
+    "question": "The Ministry of AYUSH is responsible for promoting:",
+    "options": {
+      "A": "Ayurveda, Yoga, Unani, Siddha, and Homeopathy",
+      "B": "Only allopathic medicine",
+      "C": "Foreign medical systems",
+      "D": "Industrial pharmaceuticals"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-055",
+    "number": 55,
+    "topic": "UNIT – II   Government Initiatives & Traditional Knowledge (51–60)",
+    "question": "The full form of AYUSH is:",
+    "options": {
+      "A": "Ayurveda, Yoga, Unani, Siddha, and Homeopathy",
+      "B": "Agriculture, Yoga, Unani, Science, and Health",
+      "C": "Ayurveda, Yoga, Science, and Health",
+      "D": "Agriculture, Unani, Siddha, and Health"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-056",
+    "number": 56,
+    "topic": "UNIT – II   Government Initiatives & Traditional Knowledge (51–60)",
+    "question": "The National Innovation Foundation (NIF) supports:",
+    "options": {
+      "A": "Grassroots and traditional innovations",
+      "B": "Corporate industrial projects",
+      "C": "Imported technologies",
+      "D": "Large multinational companies"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-057",
+    "number": 57,
+    "topic": "UNIT – II   Government Initiatives & Traditional Knowledge (51–60)",
+    "question": "Community empowerment through NIF is achieved by:",
+    "options": {
+      "A": "Recognizing and encouraging local innovators",
+      "B": "Ignoring traditional practices",
+      "C": "Promoting industrial dominance",
+      "D": "Discouraging indigenous knowledge"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-058",
+    "number": 58,
+    "topic": "UNIT – II   Government Initiatives & Traditional Knowledge (51–60)",
+    "question": "Geographical Indications (GI) are used to:",
+    "options": {
+      "A": "Protect products linked to a specific region",
+      "B": "Promote mass production",
+      "C": "Encourage duplication of goods",
+      "D": "Remove regional identity"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-059",
+    "number": 59,
+    "topic": "UNIT – II   Government Initiatives & Traditional Knowledge (51–60)",
+    "question": "GI tagging benefits traditional communities by:",
+    "options": {
+      "A": "Providing legal protection and economic recognition",
+      "B": "Reducing product value",
+      "C": "Discouraging local production",
+      "D": "Promoting foreign brands"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-060",
+    "number": 60,
+    "topic": "UNIT – II   Government Initiatives & Traditional Knowledge (51–60)",
+    "question": "Initiatives like TKDL, AYUSH, and NIF collectively help in:",
+    "options": {
+      "A": "Preserving and promoting Indian Knowledge Systems",
+      "B": "Eliminating traditional practices",
+      "C": "Complete industrialization",
+      "D": "Loss of indigenous knowledge"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-061",
+    "number": 61,
+    "topic": "UNIT – II   Ancient Indian Mathematics (61–70)",
+    "question": "Aryabhata is best known for his contributions to:",
+    "options": {
+      "A": "Mathematics and astronomy",
+      "B": "Modern physics",
+      "C": "Chemistry",
+      "D": "Political science"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-062",
+    "number": 62,
+    "topic": "UNIT – II   Ancient Indian Mathematics (61–70)",
+    "question": "The concept of zero as a number was systematically developed by:",
+    "options": {
+      "A": "Brahmagupta",
+      "B": "Euclid",
+      "C": "Archimedes",
+      "D": "Pythagoras"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-063",
+    "number": 63,
+    "topic": "UNIT – II   Ancient Indian Mathematics (61–70)",
+    "question": "The decimal place value system originated in:",
+    "options": {
+      "A": "Ancient India",
+      "B": "Ancient Greece",
+      "C": "Ancient Rome",
+      "D": "Medieval Europe"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-064",
+    "number": 64,
+    "topic": "UNIT – II   Ancient Indian Mathematics (61–70)",
+    "question": "Brahmagupta made significant contributions to:",
+    "options": {
+      "A": "Algebra and arithmetic",
+      "B": "Biology",
+      "C": "Medicine",
+      "D": "Architecture"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-065",
+    "number": 65,
+    "topic": "UNIT – II   Ancient Indian Mathematics (61–70)",
+    "question": "Trigonometric concepts such as sine (jy were developed in:",
+    "options": {
+      "A": "Ancient Indian mathematics",
+      "B": "Modern Europe",
+      "C": "Chinese mathematics",
+      "D": "Egyptian mathematics"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-066",
+    "number": 66,
+    "topic": "UNIT – II   Ancient Indian Mathematics (61–70)",
+    "question": "Bhaskara I is known for his work mainly on:",
+    "options": {
+      "A": "Trigonometry and astronomical calculations",
+      "B": "Mechanical engineering",
+      "C": "Metallurgy",
+      "D": "Medical science"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-067",
+    "number": 67,
+    "topic": "UNIT – II   Ancient Indian Mathematics (61–70)",
+    "question": "Bhaskara II made early contributions related to:",
+    "options": {
+      "A": "Calculus-like concepts and algebra",
+      "B": "Quantum mechanics",
+      "C": "Nuclear physics",
+      "D": "Genetics"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-068",
+    "number": 68,
+    "topic": "UNIT – II   Ancient Indian Mathematics (61–70)",
+    "question": "Vedic Mathematics is mainly concerned with:",
+    "options": {
+      "A": "Mental calculation techniques",
+      "B": "Industrial mathematics",
+      "C": "Statistical software",
+      "D": "Computer algorithms"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-069",
+    "number": 69,
+    "topic": "UNIT – II   Ancient Indian Mathematics (61–70)",
+    "question": "Ancient Indian mathematics influenced the world through:",
+    "options": {
+      "A": "Transmission of numerical and algebraic concepts",
+      "B": "Military expansion",
+      "C": "Industrial revolution",
+      "D": "Colonial administration"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-070",
+    "number": 70,
+    "topic": "UNIT – II   Ancient Indian Mathematics (61–70)",
+    "question": "The overall aim of mathematical innovations in IKS was to:",
+    "options": {
+      "A": "Solve practical and astronomical problems",
+      "B": "Promote industrialization",
+      "C": "Encourage commercial trade only",
+      "D": "Support warfare"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-071",
+    "number": 71,
+    "topic": "UNIT – II   Material Science and Metallurgy (71–80)",
+    "question": "The Iron Pillar of Delhi is famous for its:",
+    "options": {
+      "A": "Resistance to corrosion",
+      "B": "Decorative carvings",
+      "C": "Modern construction",
+      "D": "Use of cement"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-072",
+    "number": 72,
+    "topic": "UNIT – II   Material Science and Metallurgy (71–80)",
+    "question": "The Iron Pillar reflects ancient Indian knowledge of:",
+    "options": {
+      "A": "Metallurgy",
+      "B": "Painting",
+      "C": "Architecture only",
+      "D": "Sculpture"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-073",
+    "number": 73,
+    "topic": "UNIT – II   Material Science and Metallurgy (71–80)",
+    "question": "Wootz steel was well known for its:",
+    "options": {
+      "A": "High quality and strength",
+      "B": "Low durability",
+      "C": "Industrial mass production",
+      "D": "Synthetic composition"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-074",
+    "number": 74,
+    "topic": "UNIT – II   Material Science and Metallurgy (71–80)",
+    "question": "Wootz steel from India was mainly used to make:",
+    "options": {
+      "A": "Swords and tools",
+      "B": "Pottery",
+      "C": "Jewellery",
+      "D": "Coins"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-075",
+    "number": 75,
+    "topic": "UNIT – II   Material Science and Metallurgy (71–80)",
+    "question": "Ancient Indian zinc extraction was significant because it:",
+    "options": {
+      "A": "Used distillation techniques",
+      "B": "Relied on imports",
+      "C": "Was accidental",
+      "D": "Was chemically unknown"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-076",
+    "number": 76,
+    "topic": "UNIT – II   Material Science and Metallurgy (71–80)",
+    "question": "Zinc was first produced on a large scale in:",
+    "options": {
+      "A": "Ancient India",
+      "B": "Medieval Europe",
+      "C": "Modern America",
+      "D": "Ancient China"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-077",
+    "number": 77,
+    "topic": "UNIT – II   Material Science and Metallurgy (71–80)",
+    "question": "Laboratory practices in ancient India were related to:",
+    "options": {
+      "A": "Metallurgy and alchemy",
+      "B": "Space science",
+      "C": "Nuclear energy",
+      "D": "Robotics"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-078",
+    "number": 78,
+    "topic": "UNIT – II   Material Science and Metallurgy (71–80)",
+    "question": "Ancient metallurgical knowledge was transmitted through:",
+    "options": {
+      "A": "Texts and practical traditions",
+      "B": "Digital media",
+      "C": "Industrial manuals",
+      "D": "Online platforms"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-079",
+    "number": 79,
+    "topic": "UNIT – II   Material Science and Metallurgy (71–80)",
+    "question": "The durability of ancient Indian metals shows:",
+    "options": {
+      "A": "Advanced scientific understanding",
+      "B": "Lack of experimentation",
+      "C": "Random success",
+      "D": "Foreign influence only"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-080",
+    "number": 80,
+    "topic": "UNIT – II   Material Science and Metallurgy (71–80)",
+    "question": "Indian metallurgical practices mainly focused on:",
+    "options": {
+      "A": "Practical applications",
+      "B": "Decorative use only",
+      "C": "Artistic expression",
+      "D": "Luxury trade"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-081",
+    "number": 81,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "Ancient Indian science viewed the universe as:",
+    "options": {
+      "A": "Interconnected and holistic",
+      "B": "Random and chaotic",
+      "C": "Mechanically isolated",
+      "D": "Completely materialistic"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-082",
+    "number": 82,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "Panchabhutas refer to:",
+    "options": {
+      "A": "Five fundamental elements",
+      "B": "Five planets",
+      "C": "Five senses",
+      "D": "Five scriptures"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-083",
+    "number": 83,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "The five elements include earth, water, fire, air, and:",
+    "options": {
+      "A": "Space",
+      "B": "Metal",
+      "C": "Light",
+      "D": "Energy"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-084",
+    "number": 84,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "Panchabhutas represent ancient understanding of:",
+    "options": {
+      "A": "Matter and life",
+      "B": "Industry",
+      "C": "Warfare",
+      "D": "Commerce"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-085",
+    "number": 85,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "Ancient Indian thinkers recognized gravity as:",
+    "options": {
+      "A": "A natural force",
+      "B": "A supernatural event",
+      "C": "An illusion",
+      "D": "A modern concept"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-086",
+    "number": 86,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "Celestial mechanics in ancient India dealt with:",
+    "options": {
+      "A": "Motion of heavenly bodies",
+      "B": "Chemical reactions",
+      "C": "Human anatomy",
+      "D": "Ocean currents"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-087",
+    "number": 87,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "Sage Agastya is associated with early ideas of:",
+    "options": {
+      "A": "Electrical energy",
+      "B": "Nuclear power",
+      "C": "Solar panels",
+      "D": "Magnetism"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-088",
+    "number": 88,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "Agastya’s model of the battery shows:",
+    "options": {
+      "A": "Experimental scientific thinking",
+      "B": "Mythical imagination only",
+      "C": "Industrial technology",
+      "D": "Fictional concepts"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-089",
+    "number": 89,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "Vedic cosmology explains the universe in terms of:",
+    "options": {
+      "A": "Cyclic time",
+      "B": "Linear time",
+      "C": "Random events",
+      "D": "Industrial growth"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-090",
+    "number": 90,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "Ancient Indian timekeeping was based on:",
+    "options": {
+      "A": "Astronomical observations",
+      "B": "Mechanical clocks",
+      "C": "Digital systems",
+      "D": "Atomic devices"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-091",
+    "number": 91,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "Planetary models in ancient India described:",
+    "options": {
+      "A": "Motion of planets",
+      "B": "Chemical reactions",
+      "C": "Earth’s interior",
+      "D": "Weather patterns"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-092",
+    "number": 92,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "Solar and lunar phenomena were studied mainly to:",
+    "options": {
+      "A": "Understand eclipses and calendars",
+      "B": "Promote astrology only",
+      "C": "Support agriculture alone",
+      "D": "Encourage rituals only"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-093",
+    "number": 93,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "Ancient texts mention the velocity of light as:",
+    "options": {
+      "A": "A measurable quantity",
+      "B": "An imaginary idea",
+      "C": "A modern discovery only",
+      "D": "A myth"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-094",
+    "number": 94,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "Vimaana Shastra is associated with:",
+    "options": {
+      "A": "Ancient Indian aeronautics",
+      "B": "Naval engineering",
+      "C": "Civil construction",
+      "D": "Mechanical tools"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-095",
+    "number": 95,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "Vimaanas described in ancient texts are:",
+    "options": {
+      "A": "Flying machines",
+      "B": "Water vehicles",
+      "C": "Agricultural tools",
+      "D": "Musical instruments"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-096",
+    "number": 96,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "Ancient Indian theories of flight indicate:",
+    "options": {
+      "A": "Technological imagination and innovation",
+      "B": "Industrial mass production",
+      "C": "Modern aviation only",
+      "D": "Space travel"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-097",
+    "number": 97,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "Vimaana concepts emphasize:",
+    "options": {
+      "A": "Propulsion and movement",
+      "B": "Decoration and art",
+      "C": "Trade and commerce",
+      "D": "Metallurgy only"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-098",
+    "number": 98,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "Ancient propulsion concepts were based on:",
+    "options": {
+      "A": "Natural forces and materials",
+      "B": "Fossil fuels",
+      "C": "Electricity grids",
+      "D": "Nuclear energy"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-099",
+    "number": 99,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "The study of Vimaanas shows:",
+    "options": {
+      "A": "Curiosity about science and technology",
+      "B": "Lack of scientific thought",
+      "C": "Dependence on magic",
+      "D": "Pure mythology only"
+    },
+    "answer": null
+  },
+  {
+    "id": "U2-100",
+    "number": 100,
+    "topic": "UNIT – II   Science, Astronomy, Cosmology & Technology (81–100)",
+    "question": "The significance of Vimaana Shastra lies in its:",
+    "options": {
+      "A": "Contribution to early technological thought",
+      "B": "Practical aviation use today",
+      "C": "Military dominance",
+      "D": "Industrial production"
+    },
+    "answer": null
+  }
+]

@@ -1,24 +1,16 @@
-import { AlertTriangle, CheckCircle2, FileJson } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, KeyRound } from 'lucide-react'
 import type { QuestionBank } from '@/lib/quiz'
 
-const SAMPLE_FORMAT = `[
-  {
-    "id": "U1-001",
-    "question": "Question text…",
-    "options": {
-      "A": "…", "B": "…",
-      "C": "…", "D": "…"
-    },
-    "answer": "B",
-    "explanation": "Optional"
-  }
-]`
+interface BankStatusProps {
+  bank: QuestionBank
+  onOpenAnswerKey: () => void
+}
 
-export function BankStatus({ bank }: { bank: QuestionBank }) {
+export function BankStatus({ bank, onOpenAnswerKey }: BankStatusProps) {
   const imported = bank.questions.length
-  const percent = Math.min(100, Math.round((imported / bank.expectedTotal) * 100))
+  const verified = bank.units.reduce((sum, unit) => sum + unit.verifiedCount, 0)
+  const verifiedPercent = imported === 0 ? 0 : Math.round((verified / imported) * 100)
   const totalIssues = bank.units.reduce((sum, unit) => sum + unit.issues.length, 0)
-  const complete = imported >= bank.expectedTotal && totalIssues === 0
 
   return (
     <aside aria-labelledby="bank-heading" className="flex flex-col gap-5 rounded-2xl border bg-card p-5 sm:p-6">
@@ -30,30 +22,41 @@ export function BankStatus({ bank }: { bank: QuestionBank }) {
           <span className="font-mono text-3xl font-semibold tracking-tight">{imported}</span>
           <span className="font-mono text-sm text-muted-foreground">/ {bank.expectedTotal} imported</span>
         </p>
-        <div
-          className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
-          role="progressbar"
-          aria-label="Question bank import progress"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={percent}
-        >
-          <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${percent}%` }} />
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-baseline justify-between text-xs">
+            <span className="text-muted-foreground">Verified answers</span>
+            <span className="font-mono">
+              {verified} / {imported}
+            </span>
+          </div>
+          <div
+            className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+            role="progressbar"
+            aria-label="Verified answers"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={verifiedPercent}
+          >
+            <div className="h-full rounded-full bg-success transition-all" style={{ width: `${verifiedPercent}%` }} />
+          </div>
         </div>
       </div>
 
       <ul className="flex flex-col divide-y rounded-xl border">
         {bank.units.map((unit) => (
           <li key={unit.id} className="flex flex-col gap-1 px-4 py-3">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-3">
               <span className="text-sm font-medium">{unit.name}</span>
-              <span className="font-mono text-sm">{unit.questionCount}</span>
+              <span className="flex items-baseline gap-2">
+                <span className="font-mono text-sm">{unit.questionCount}</span>
+                <span className="font-mono text-xs text-muted-foreground">{unit.verifiedCount} verified</span>
+              </span>
             </div>
             {unit.issues.length > 0 && (
               <details className="text-xs text-destructive">
                 <summary className="flex cursor-pointer items-center gap-1">
                   <AlertTriangle className="size-3" aria-hidden="true" />
-                  {unit.issues.length} skipped {unit.issues.length === 1 ? 'entry' : 'entries'}
+                  {unit.issues.length} {unit.issues.length === 1 ? 'issue' : 'issues'}
                 </summary>
                 <ul className="mt-2 flex flex-col gap-1 leading-relaxed">
                   {unit.issues.slice(0, 20).map((issue) => (
@@ -67,26 +70,21 @@ export function BankStatus({ bank }: { bank: QuestionBank }) {
         ))}
       </ul>
 
-      {complete ? (
+      {imported >= bank.expectedTotal && totalIssues === 0 && (
         <p className="flex items-center gap-2 text-sm text-success">
           <CheckCircle2 className="size-4" aria-hidden="true" />
-          All questions imported and valid.
+          All {imported} questions imported.
         </p>
-      ) : (
-        <div className="flex flex-col gap-3">
-          <p className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
-            <FileJson className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-            <span>
-              Add questions to <code className="font-mono text-xs text-foreground">data/question-bank/unit-1.json</code>,{' '}
-              <code className="font-mono text-xs text-foreground">unit-2.json</code> and{' '}
-              <code className="font-mono text-xs text-foreground">unit-3.json</code> using this format:
-            </span>
-          </p>
-          <pre className="overflow-x-auto rounded-xl bg-muted p-3 font-mono text-xs leading-relaxed text-secondary-foreground">
-            {SAMPLE_FORMAT}
-          </pre>
-        </div>
       )}
+
+      <button
+        type="button"
+        onClick={onOpenAnswerKey}
+        className="flex h-10 items-center justify-center gap-2 rounded-xl border text-sm font-medium outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+      >
+        <KeyRound className="size-4 text-primary" aria-hidden="true" />
+        {verified < imported ? 'Enter correct answers' : 'Edit answer key'}
+      </button>
     </aside>
   )
 }
